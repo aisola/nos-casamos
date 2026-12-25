@@ -881,6 +881,26 @@
   applyViewBox();
   if (mobileMq.addEventListener) mobileMq.addEventListener('change', applyViewBox); else mobileMq.addListener(applyViewBox);
 
+  // On short (landscape-phone) viewports the scene fills the full viewport height via
+  // preserveAspectRatio="meet", leaving the fixed bottom calendar bar with no clear
+  // area of its own — it ends up sitting right on top of the sign. Reserve exactly
+  // the bar's own height at the bottom so the scene scales to fit above it instead.
+  var calBar = document.getElementById('calBar');
+  var sceneWrap = document.getElementById('sceneWrap');
+  var shortMq = window.matchMedia('(max-height: 560px)');
+  function applySceneInset(){
+    if (!sceneWrap || !calBar) return;
+    if (shortMq.matches){
+      sceneWrap.style.bottom = (calBar.offsetHeight + 20) + 'px';
+    } else {
+      sceneWrap.style.bottom = '';
+    }
+  }
+  applySceneInset();
+  window.addEventListener('resize', applySceneInset);
+  window.addEventListener('orientationchange', applySceneInset);
+  if (shortMq.addEventListener) shortMq.addEventListener('change', applySceneInset); else shortMq.addListener(applySceneInset);
+
   var floodLightL = document.getElementById('floodLightL');
   var floodLightR = document.getElementById('floodLightR');
   function scheduleFlicker(){
