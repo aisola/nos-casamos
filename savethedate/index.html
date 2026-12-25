@@ -244,6 +244,11 @@
       <stop offset="55%" stop-color="#fff6d8" stop-opacity=".18"/>
       <stop offset="100%" stop-color="#fff6d8" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="marqueeGlowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff6d8" stop-opacity=".3"/>
+      <stop offset="55%" stop-color="#fff6d8" stop-opacity=".11"/>
+      <stop offset="100%" stop-color="#fff6d8" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
   <g class="layer" data-depth="2">
@@ -708,6 +713,11 @@
   <!-- L6b: dims the whole build site so the one finished, lit thing — the date — reads as the star -->
   <g class="layer" data-depth="20">
     <rect x="-400" y="-400" width="2400" height="1800" fill="#05040a" opacity=".4"/>
+  </g>
+
+  <!-- L6c: the marquee banner gets a second-tier glow — still mid-build (missing its last letter), lit enough to read but well under the sign -->
+  <g class="layer" data-depth="8">
+    <ellipse cx="810" cy="260" rx="380" ry="150" fill="url(#marqueeGlowGrad)"/>
   </g>
 
   <!-- L7: the save-the-date announcement, spotlit and grounded with a shadow — the one calm, lit, finished thing on an unfinished stage -->
