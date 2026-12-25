@@ -88,12 +88,11 @@
   }
   /* Landscape phones: preserveAspectRatio="meet" letterboxes the scene on the
      sides on a short, wide screen rather than shrinking it to clear a bottom
-     bar. Move the button into that empty side margin, as a round icon-only
-     FAB, so the scene itself can use the full viewport height. */
+     bar. Move the full button (same look as everywhere else) into that empty
+     side margin by default, so the scene itself can use the full viewport
+     height; JS re-anchors it onto an open patch of the scene on wider phones. */
   @media (max-height:560px){
     .cal-bar{ left:auto; right:10px; top:50%; bottom:auto; transform:translateY(-50%); }
-    .cal-btn-main{ width:46px; height:46px; padding:0; justify-content:center; gap:0; }
-    .cal-btn-main span{ display:none; }
     .cal-menu{ left:auto; right:calc(100% + 10px); bottom:auto; top:50%; transform:translateY(-50%); }
   }
   @keyframes calGlowPulse{
