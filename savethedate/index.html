@@ -86,6 +86,16 @@
     }
     .cal-btn-main:active{ background:#e32536; transform:scale(.97); }
   }
+  /* Landscape phones: preserveAspectRatio="meet" letterboxes the scene on the
+     sides on a short, wide screen rather than shrinking it to clear a bottom
+     bar. Move the button into that empty side margin, as a round icon-only
+     FAB, so the scene itself can use the full viewport height. */
+  @media (max-height:560px){
+    .cal-bar{ left:auto; right:10px; top:50%; bottom:auto; transform:translateY(-50%); }
+    .cal-btn-main{ width:46px; height:46px; padding:0; justify-content:center; gap:0; }
+    .cal-btn-main span{ display:none; }
+    .cal-menu{ left:auto; right:calc(100% + 10px); bottom:auto; top:50%; transform:translateY(-50%); }
+  }
   @keyframes calGlowPulse{
     0%,100%{ box-shadow:0 4px 20px rgba(200,29,44,.5), 0 0 0 0 rgba(232,177,58,.35); }
     50%{ box-shadow:0 4px 24px rgba(200,29,44,.65), 0 0 0 14px rgba(232,177,58,0); }
@@ -203,7 +213,7 @@
 
 <div class="cal-bar" id="calBar">
   <div class="cal-dropdown">
-    <button type="button" id="btnCalMain" class="cal-btn-main">
+    <button type="button" id="btnCalMain" class="cal-btn-main" aria-label="¡Agenda la fecha! / Save the date!">
       <svg class="cal-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span data-i18n-es>¡Agenda la fecha!</span><span data-i18n-en>Save the date!</span>
     </button>
@@ -885,26 +895,6 @@
   function applyViewBox(){ if (sceneSvg) sceneSvg.setAttribute('viewBox', mobileMq.matches ? MOBILE_VB : FULL_VB); }
   applyViewBox();
   if (mobileMq.addEventListener) mobileMq.addEventListener('change', applyViewBox); else mobileMq.addListener(applyViewBox);
-
-  // On short (landscape-phone) viewports the scene fills the full viewport height via
-  // preserveAspectRatio="meet", leaving the fixed bottom calendar bar with no clear
-  // area of its own — it ends up sitting right on top of the sign. Reserve exactly
-  // the bar's own height at the bottom so the scene scales to fit above it instead.
-  var calBar = document.getElementById('calBar');
-  var sceneWrap = document.getElementById('sceneWrap');
-  var shortMq = window.matchMedia('(max-height: 560px)');
-  function applySceneInset(){
-    if (!sceneWrap || !calBar) return;
-    if (shortMq.matches){
-      sceneWrap.style.bottom = (calBar.offsetHeight + 20) + 'px';
-    } else {
-      sceneWrap.style.bottom = '';
-    }
-  }
-  applySceneInset();
-  window.addEventListener('resize', applySceneInset);
-  window.addEventListener('orientationchange', applySceneInset);
-  if (shortMq.addEventListener) shortMq.addEventListener('change', applySceneInset); else shortMq.addListener(applySceneInset);
 
   var floodLightL = document.getElementById('floodLightL');
   var floodLightR = document.getElementById('floodLightR');
