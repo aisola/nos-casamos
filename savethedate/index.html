@@ -160,6 +160,12 @@
     .fl-shift-l{ transform:translate(405px,0); transform-box:fill-box; }
     .fl-shift-r{ transform:translate(-125px,0); transform-box:fill-box; }
     .worker-hammer-shift{ transform:translate(400px,0); transform-box:fill-box; }
+    .cal-btn-main{
+      box-shadow:0 4px 16px rgba(200,29,44,.5);
+      animation: calGlowPulse 2.6s ease-in-out infinite;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .cal-btn-main:active{ background:#e32536; transform:scale(.97); }
   }
 
   .flood-beam{ transition:opacity .08s linear; }
