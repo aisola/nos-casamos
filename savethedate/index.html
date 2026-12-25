@@ -896,6 +896,38 @@
   applyViewBox();
   if (mobileMq.addEventListener) mobileMq.addEventListener('change', applyViewBox); else mobileMq.addListener(applyViewBox);
 
+  // On wide landscape phones (desktop viewBox, short viewport) there's a clear patch
+  // of open pavement in the scene itself — between the ground clutter on the left and
+  // the "days since last accident" sign — with nothing drawn on it. Anchor the button
+  // to that exact scene point (same preserveAspectRatio="meet" math the browser uses)
+  // instead of floating it in the letterboxed side margin, so it reads as part of the
+  // stage rather than a floating control.
+  function layoutLandscapeCalButton(){
+    if (!calBar) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    if (mobileMq.matches || h > 560){
+      calBar.classList.remove('cal-bar-scene-anchored');
+      calBar.style.left = ''; calBar.style.top = '';
+      calBar.style.right = ''; calBar.style.bottom = '';
+      calBar.style.transform = '';
+      return;
+    }
+    var vbW = 1600, vbH = 900;
+    var scale = Math.min(w/vbW, h/vbH);
+    var offX = (w - vbW*scale)/2, offY = (h - vbH*scale)/2;
+    var targetX = 400, targetY = 820; // open ground, left of the accident-counter sign
+    calBar.classList.add('cal-bar-scene-anchored');
+    calBar.style.left = (offX + targetX*scale) + 'px';
+    calBar.style.top = (offY + targetY*scale) + 'px';
+    calBar.style.right = 'auto'; calBar.style.bottom = 'auto';
+    calBar.style.transform = 'translate(-50%, -50%)';
+  }
+  var calBar = document.getElementById('calBar');
+  layoutLandscapeCalButton();
+  window.addEventListener('resize', layoutLandscapeCalButton);
+  window.addEventListener('orientationchange', layoutLandscapeCalButton);
+  if (mobileMq.addEventListener) mobileMq.addEventListener('change', layoutLandscapeCalButton); else mobileMq.addListener(layoutLandscapeCalButton);
+
   var floodLightL = document.getElementById('floodLightL');
   var floodLightR = document.getElementById('floodLightR');
   function scheduleFlicker(){
