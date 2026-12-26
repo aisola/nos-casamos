@@ -554,23 +554,25 @@
       <text x="815" y="262">A</text>
       <text x="873" y="262">S</text>
       <text x="931" y="262">A</text>
+      <text x="989" y="262">M</text>
+      <text x="1047" y="262">O</text>
     </g>
 
     <text class="banner-proximamente" x="810" y="335" text-anchor="middle" font-family="'Oswald','Arial Narrow',sans-serif" font-weight="600" font-size="18" letter-spacing="4" fill="#e8b13a">PRÓXIMAMENTE</text>
 
-    <circle cx="989" cy="110" r="7" fill="#3a3a42" stroke="#000" stroke-width="2"/>
-    <line id="ropeFollow" x1="989" y1="110" x2="1100" y2="364" stroke="#2a2016" stroke-width="5"/>
+    <circle cx="1105" cy="110" r="7" fill="#3a3a42" stroke="#000" stroke-width="2"/>
+    <line id="ropeFollow" x1="1105" y1="110" x2="1216" y2="364" stroke="#2a2016" stroke-width="5"/>
 
     <g class="hoist-letter" id="hoistLetter">
-      <text x="1100" y="410" text-anchor="middle" font-family="'Metal Mania',cursive" font-size="64" fill="#f4e6c2">M</text>
+      <text x="1216" y="410" text-anchor="middle" font-family="'Metal Mania',cursive" font-size="64" fill="#f4e6c2">S</text>
     </g>
 
-    <line x1="1045" y1="150" x2="1040" y2="420" stroke="#2a2016" stroke-width="4"/>
-    <line x1="1155" y1="150" x2="1160" y2="420" stroke="#2a2016" stroke-width="4"/>
-    <rect x="1030" y="420" width="140" height="14" fill="url(#woodGrad)" stroke="#1a1208" stroke-width="3"/>
-    <line x1="1030" y1="420" x2="1030" y2="388" stroke="#4a3f24" stroke-width="4"/>
-    <line x1="1170" y1="420" x2="1170" y2="388" stroke="#4a3f24" stroke-width="4"/>
-    <line x1="1030" y1="388" x2="1170" y2="388" stroke="#4a3f24" stroke-width="4"/>
+    <line x1="1161" y1="150" x2="1156" y2="420" stroke="#2a2016" stroke-width="4"/>
+    <line x1="1271" y1="150" x2="1276" y2="420" stroke="#2a2016" stroke-width="4"/>
+    <rect x="1146" y="420" width="140" height="14" fill="url(#woodGrad)" stroke="#1a1208" stroke-width="3"/>
+    <line x1="1146" y1="420" x2="1146" y2="388" stroke="#4a3f24" stroke-width="4"/>
+    <line x1="1286" y1="420" x2="1286" y2="388" stroke="#4a3f24" stroke-width="4"/>
+    <line x1="1146" y1="388" x2="1286" y2="388" stroke="#4a3f24" stroke-width="4"/>
   </g>
 
   <!-- L3 crates / tools / ladder / blueprint / generator -->
@@ -699,8 +701,8 @@
   <g class="layer" data-depth="18">
     <!-- Worker on the lift platform, right beside the letter being hoisted -->
     <g id="workerRope">
-      <image class="worker-pose pose-normal" href="art/worker_rope_v2.png" x="1050" y="190" width="99" height="230"/>
-      <image class="worker-pose pose-shock" href="art/worker_rope_shock.png" x="1050" y="190" width="99" height="230"/>
+      <image class="worker-pose pose-normal" href="art/worker_rope_v2.png" x="1166" y="190" width="99" height="230"/>
+      <image class="worker-pose pose-shock" href="art/worker_rope_shock.png" x="1166" y="190" width="99" height="230"/>
     </g>
 
     <!-- Worker on the ground, tending the sign -->
@@ -908,7 +910,7 @@
   renderCounter();
   setInterval(function(){ secondsSince++; renderCounter(); }, 1000);
 
-  var LETTER_BASE = { x:1100, y:410 };
+  var LETTER_BASE = { x:1216, y:410 };
   // rises to the slot, slips, then falls straight down (dx held constant through the drop)
   // and sits a while before being hoisted back up to start the next attempt
   var KEYFRAMES = [
@@ -923,7 +925,7 @@
     { p:1.00, dx:0,    dy:0,    rot:-8 }
   ];
   // the rope ties to this point on the letter itself, so it rotates and translates with it
-  var ROPE_ATTACH = { x:1100, y:364 };
+  var ROPE_ATTACH = { x:1216, y:364 };
   function rotatePoint(px, py, cx, cy, angleDeg){
     var rad = angleDeg * Math.PI/180, cos = Math.cos(rad), sin = Math.sin(rad);
     var ldx = px-cx, ldy = py-cy;
